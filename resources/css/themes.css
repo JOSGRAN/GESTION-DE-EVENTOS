@@ -1,0 +1,124 @@
+/* Temas y marcas: claro/oscuro, herencia y sobrescritura */
+
+/* Defecto: tema claro (hereda de :root en base.css) */
+:root,
+:root[data-theme="light"],
+[data-theme="light"] {
+  /* Mapeos de roles */
+  --primary: var(--color-3);
+  --primary-contrast: var(--on-color-3);
+  --primary-hover: #6aaec8;
+  --primary-active: #5a9fb9;
+
+  --secondary: var(--color-4);
+  --secondary-contrast: var(--on-color-4);
+  --secondary-hover: #3a91b5;
+  --secondary-active: #2f86ab;
+
+  --surface: #ffffff;
+  --surface-contrast: #111827;
+  --surface-muted: var(--gray-600);
+
+  --disabled-opacity: 0.6;
+}
+
+/* Tema oscuro: override de roles y neutros */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  /* Ajustes de paleta para componentes globales */
+  --color-1: #0f1c2d; /* surface bajo contraste */
+  --color-2: #20425e; /* bordes y secundarios */
+  --color-3: #3b82f6; /* primario oscuro accesible */
+  --color-4: #60a5fa; /* secundarios/encabezados */
+  --color-5: #0b1220; /* navbar y estructura */
+
+  --on-color-1: #e5e7eb; /* texto claro */
+  --on-color-2: #e5e7eb;
+  --on-color-3: #0b1220; /* contraste sobre primario */
+  --on-color-4: #0b1220;
+  --on-color-5: #e5e7eb;
+
+  --primary: var(--color-3);
+  --primary-contrast: var(--on-color-3);
+  --primary-hover: #3474dc;
+  --primary-active: #2e69c8;
+
+  --secondary: var(--color-4);
+  --secondary-contrast: var(--on-color-4);
+  --secondary-hover: #4f94e8;
+  --secondary-active: #4687d5;
+
+  --surface: #0b1220;
+  --surface-contrast: #e5e7eb;
+  --surface-muted: #94a3b8;
+
+  /* Escala de grises para dark */
+  --gray-50: #0b1220;
+  --gray-100: #0f172a;
+  --gray-200: #111827;
+  --gray-300: #1f2937;
+  --gray-400: #374151;
+  --gray-500: #4b5563;
+  --gray-600: #6b7280;
+  --gray-700: #9ca3af;
+  --gray-800: #e5e7eb;
+  --gray-900: #f9fafb;
+}
+
+/* Marcas: ejemplo; se pueden añadir más con [data-brand="..."] */
+/* brand_prefix: data-brand="ap" */
+:root[data-brand="ap"],
+[data-brand="ap"] {
+  --primary: #7bb7d1; /* Azul suave marca AP */
+  --primary-contrast: #1d3a6d;
+  --primary-hover: #6aaec8;
+  --primary-active: #5a9fb9;
+
+  --secondary: #4aa0c4;
+  --secondary-contrast: #103053;
+  --secondary-hover: #3a91b5;
+  --secondary-active: #2f86ab;
+}
+
+/* brand_prefix: data-brand="rose" */
+:root[data-brand="rose"],
+[data-brand="rose"] {
+  --primary: #e879f9; /* Fucsia */
+  --primary-contrast: #2b0a2f;
+  --primary-hover: #d062ea;
+  --primary-active: #b94fd6;
+
+  --secondary: #fb7185; /* Rosa coral */
+  --secondary-contrast: #2b0a1a;
+  --secondary-hover: #f25d73;
+  --secondary-active: #e74a61;
+}
+
+/* NUEVA MARCA: tuMarca */
+:root[data-brand="tuMarca"],
+[data-brand="tuMarca"] {
+  /* Paleta principal: teal + amber accesible */
+  --primary: #14b8a6; /* teal-500 */
+  --primary-contrast: #05241f; /* texto muy oscuro para contraste */
+  --primary-hover: #0ea5a1; /* teal-600 aprox */
+  --primary-active: #0b8f8b; /* teal-700 aprox */
+
+  --secondary: #f59e0b; /* amber-500 */
+  --secondary-contrast: #1a0d00; /* texto oscuro */
+  --secondary-hover: #d97706; /* amber-600 */
+  --secondary-active: #b45309; /* amber-700 */
+}
+
+/* Variables condicionales por breakpoint */
+@media (min-width: 769px) {
+  :root {
+    --space-base: 9px; /* mayor densidad en tablet */
+    --shadow-md: 0 3px 10px rgba(0,0,0,0.12);
+  }
+}
+@media (min-width: 1025px) {
+  :root {
+    --space-base: 10px; /* mayor holgura en desktop */
+    --shadow-lg: 0 6px 16px rgba(0,0,0,0.18);
+  }
+}

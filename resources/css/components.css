@@ -1,0 +1,88 @@
+/* Componentes: tarjetas, formularios, botones, navbar */
+
+:root {
+  --color-danger: #e74c3c;
+}
+
+/* Tarjetas de evento */
+.c-event-card,
+.event-card {
+  background: var(--color-1);
+  border: var(--border-width) solid var(--color-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.c-event-card:hover,
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.c-event-card__title { font-size: var(--font-size-400); color: var(--secondary); margin: 0 0 var(--spacing-sm); font-weight: var(--font-weight-semibold); }
+.c-event-card__meta { font-size: var(--font-size-100); color: var(--gray-600); }
+
+/* Formulario */
+.c-form { display: block; }
+.c-form__label { display: block; font-size: var(--font-size-100); color: var(--gray-700); margin-bottom: var(--spacing-xs); }
+.c-form__input,
+.form-input {
+  width: 100%;
+  border: var(--border-width) solid var(--color-2);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+  background-color: #ffffff;
+  color: var(--gray-900);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.c-form__input:focus,
+.form-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+.c-form__input--error,
+.form-error { border-color: var(--color-danger); }
+.c-form__help { font-size: var(--font-size-100); color: var(--gray-500); margin-top: var(--spacing-xs); }
+
+/* Botones */
+.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5ch; border-radius: var(--radius-sm); padding: 0.5rem 0.875rem; font-weight: var(--font-weight-semibold); cursor: pointer; text-decoration: none; border: var(--border-width) solid transparent; transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), filter var(--transition-fast); }
+.c-btn:focus-visible { outline: 3px solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+.c-btn--primary { background: var(--primary); color: var(--primary-contrast); }
+.c-btn--primary:hover { background: var(--primary-hover); }
+.c-btn--primary:active { background: var(--primary-active); }
+
+.c-btn--secondary { background: var(--surface); color: var(--secondary); border-color: var(--color-2); }
+.c-btn--secondary:hover { filter: brightness(0.98); }
+
+.c-btn[disabled], .c-btn.is-disabled { opacity: var(--disabled-opacity); cursor: not-allowed; pointer-events: none; }
+
+/* Navbar */
+.c-navbar,
+.navbar { background: var(--color-5); color: var(--on-color-5); }
+.c-navbar { display: flex; align-items: center; padding: var(--spacing-sm) var(--spacing-md); }
+.c-navbar__brand { font-weight: var(--font-weight-bold); font-size: var(--font-size-300); margin-right: var(--spacing-lg); }
+.c-navbar__items { display: flex; gap: var(--spacing-sm); }
+.c-navbar__item { color: var(--on-color-5); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); }
+.c-navbar__item:hover { background: rgba(255,255,255,0.1); }
+.c-navbar__item.is-active { background: rgba(255,255,255,0.2); }
+
+/* Badges con alternativa visual (no solo color) */
+.c-badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: var(--font-size-100); border: var(--border-width) solid var(--color-2); }
+.c-badge--info { background: var(--color-1); color: var(--on-color-1); }
+.c-badge--primary { background: var(--primary); color: var(--primary-contrast); }
+.c-badge--pattern {
+  background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.06), rgba(0,0,0,0.06) 6px, transparent 6px, transparent 12px);
+}
+
+/* Animaciones */
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-up { from { transform: translateY(6px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+.c-anim-fade-in { animation: fade-in 300ms ease; }
+.c-anim-slide-up { animation: slide-up 300ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-anim-fade-in, .c-anim-slide-up { animation: none; }
+}

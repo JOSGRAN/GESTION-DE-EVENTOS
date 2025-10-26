@@ -1,0 +1,62 @@
+/* Layout: contenedor, grid responsivo y espaciado */
+
+/* Contenedor fluido con ancho máximo */
+.l-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+/* Stack vertical (espaciado consistente) */
+.l-stack > * + * { margin-top: var(--spacing-md); }
+.l-stack--sm > * + * { margin-top: var(--spacing-sm); }
+.l-stack--lg > * + * { margin-top: var(--spacing-lg); }
+
+/* Grid base */
+.l-grid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: 1fr; /* móvil por defecto */
+}
+
+/* Columnas (por defecto / móvil) */
+.l-grid--cols-1 { grid-template-columns: 1fr; }
+.l-grid--cols-2 { grid-template-columns: repeat(2, 1fr); }
+.l-grid--cols-3 { grid-template-columns: repeat(3, 1fr); }
+.l-grid--cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Gaps utilitarios para el grid */
+.l-grid--gap-xs { gap: var(--spacing-xs); }
+.l-grid--gap-sm { gap: var(--spacing-sm); }
+.l-grid--gap-lg { gap: var(--spacing-lg); }
+
+/* Breakpoints: tablet (>=769) y desktop (>=1025) */
+@media (min-width: 769px) {
+  .l-grid--md-cols-1 { grid-template-columns: 1fr; }
+  .l-grid--md-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--md-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--md-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .l-grid--lg-cols-1 { grid-template-columns: 1fr; }
+  .l-grid--lg-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--lg-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--lg-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Columnas con span (cuando se requiera control fino) */
+.l-grid__col { min-width: 0; }
+.l-grid__col--span-2 { grid-column: span 2; }
+.l-grid__col--span-3 { grid-column: span 3; }
+.l-grid__col--span-4 { grid-column: span 4; }
+
+/* Fila flex (fallback/alternativa) */
+.l-row { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
+.l-row__col { flex: 1 1 0; min-width: 0; }
+
+/* Contenedor ancho completo (sin límite) */
+.l-container--full { max-width: none; }
